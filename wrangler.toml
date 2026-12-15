@@ -1,0 +1,15 @@
+name = "devrel-mcp"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+account_id = "f53f66cf5f3fa18577e91e87b5100136"
+workers_dev = true
+
+# Call the other Auto DevRel Workers directly (a Worker can't fetch another
+# workers.dev Worker on the same account over the public URL).
+[[services]]
+binding = "MODELS"
+service = "devrel-models"
+
+[[services]]
+binding = "SINCE"
+service = "devrel-since"
