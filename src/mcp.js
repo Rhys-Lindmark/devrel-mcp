@@ -2,7 +2,7 @@
 // the Auto DevRel tools. Pure request handling; the Worker supplies `env`
 // with MODELS and SINCE service bindings (or test doubles).
 
-export const URL_MCP = 'https://ai.rhyslindmark.com/mcp';
+export const URL_MCP = 'https://ai.rhyslindmark.com/auto-devrel/mcp';
 export const SERVER = { name: 'rhyslindmark-devrel', title: 'Auto DevRel tools for agents', version: '0.1.0' };
 const KNOWN_VERSIONS = ['2025-03-26', '2025-06-18', '2025-11-25'];
 const LATEST = '2025-11-25';
@@ -160,9 +160,9 @@ export function indexMarkdown() {
 		`url = "${URL_MCP}"`,
 		'```',
 		'',
-		'No MCP? The same data is plain markdown: https://ai.rhyslindmark.com/models.md and https://ai.rhyslindmark.com/since.md',
+		'No MCP? The same data is plain markdown: https://ai.rhyslindmark.com/auto-devrel/models.md and https://ai.rhyslindmark.com/auto-devrel/since.md',
 		'',
-		'Source: https://github.com/Rhys-Lindmark/devrel-mcp. Part of Auto DevRel: https://ai.rhyslindmark.com/devrel',
+		'Source: https://github.com/Rhys-Lindmark/devrel-mcp. Part of Auto DevRel: https://ai.rhyslindmark.com/auto-devrel',
 		'',
 	].join('\n');
 }

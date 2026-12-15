@@ -1,6 +1,6 @@
-// ai.rhyslindmark.com/mcp : a stateless remote MCP server (Streamable HTTP,
+// ai.rhyslindmark.com/auto-devrel/mcp : a stateless remote MCP server (Streamable HTTP,
 // JSON responses, no sessions, no auth). Mounted by rhyslindmark-website's
-// middleware, which strips the /mcp prefix, so the endpoint is "/" here.
+// middleware, which strips the /auto-devrel/mcp prefix, so the endpoint is "/" here.
 import { handleMessage, indexMarkdown } from './mcp.js';
 
 const CORS = {
@@ -19,7 +19,7 @@ const prefersHtml = (accept = '') => {
 function htmlPage(md) {
 	const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 	return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auto DevRel MCP server</title>
-<link rel="alternate" type="text/markdown" href="https://ai.rhyslindmark.com/mcp.md">
+<link rel="alternate" type="text/markdown" href="https://ai.rhyslindmark.com/auto-devrel/mcp.md">
 <style>body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#1a1a1a}main{max-width:44rem;margin:0 auto;padding:3rem 1.25rem}pre{background:#f5f5f5;padding:1rem;white-space:pre-wrap;font:.9rem ui-monospace,Menlo,monospace}</style></head>
 <body><main><pre style="background:none;padding:0;font:inherit;white-space:pre-wrap">${esc(md)}</pre></main></body></html>`;
 }
@@ -36,7 +36,7 @@ export default {
 			return new Response(indexMarkdown(), { headers: { ...CORS, 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
 		}
 
-		if (path !== '/') return new Response('Not found. The MCP endpoint is https://ai.rhyslindmark.com/mcp', { status: 404, headers: CORS });
+		if (path !== '/') return new Response('Not found. The MCP endpoint is https://ai.rhyslindmark.com/auto-devrel/mcp', { status: 404, headers: CORS });
 
 		if (request.method === 'GET' || request.method === 'HEAD') {
 			// No server-initiated stream: the spec allows 405 for an SSE GET.
