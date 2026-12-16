@@ -135,6 +135,8 @@ export function indexMarkdown() {
 	return [
 		'# Auto DevRel MCP server',
 		'',
+		'Source: https://github.com/Rhys-Lindmark/devrel-mcp · Data: https://github.com/Rhys-Lindmark/devrel-mcp#data',
+		'',
 		`A free, no-auth remote MCP server at ${URL_MCP} (Streamable HTTP). It gives coding agents two read-only tools for the gap between their training data and today:`,
 		'',
 		...TOOLS.map((t) => `- **${t.name}**: ${t.description.split('. ')[0]}.`),

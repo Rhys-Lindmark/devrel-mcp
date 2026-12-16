@@ -21,7 +21,7 @@ function htmlPage(md) {
 	return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auto DevRel MCP server</title>
 <link rel="alternate" type="text/markdown" href="https://ai.rhyslindmark.com/auto-devrel/mcp.md">
 <style>body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#1a1a1a}main{max-width:44rem;margin:0 auto;padding:3rem 1.25rem}pre{background:#f5f5f5;padding:1rem;white-space:pre-wrap;font:.9rem ui-monospace,Menlo,monospace}</style></head>
-<body><main><pre style="background:none;padding:0;font:inherit;white-space:pre-wrap">${esc(md)}</pre></main></body></html>`;
+<body><main><p style="color:#6b6b6b;font-size:.85rem;margin:0 0 1rem"><a href="https://github.com/Rhys-Lindmark/devrel-mcp" style="color:inherit">Source</a> · <a href="https://github.com/Rhys-Lindmark/devrel-mcp#data" style="color:inherit">Data</a></p><pre style="background:none;padding:0;font:inherit;white-space:pre-wrap">${esc(md)}</pre></main></body></html>`;
 }
 
 export default {

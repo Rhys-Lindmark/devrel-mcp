@@ -24,6 +24,10 @@ Codex (`~/.codex/config.toml`):
 url = "https://ai.rhyslindmark.com/auto-devrel/mcp"
 ```
 
+## Data
+
+The server stores nothing. `latest_models` reads https://ai.rhyslindmark.com/auto-devrel/models/models.json (OpenRouter's public model list, refreshed hourly; see [devrel-models](https://github.com/Rhys-Lindmark/devrel-models)). `package_changes_since` reads the npm and PyPI registries and GitHub release feeds through [devrel-since](https://github.com/Rhys-Lindmark/devrel-since#data).
+
 ## How it works
 
 The server is stateless: JSON responses only, with no sessions and no server-initiated stream (a GET with `Accept: text/event-stream` gets a 405, as the spec allows). It calls the `devrel-models` and `devrel-since` Workers through Cloudflare service bindings. It's one experiment in [Auto DevRel](https://ai.rhyslindmark.com/auto-devrel).
