@@ -30,7 +30,7 @@ The server stores nothing. `latest_models` reads https://ai.rhyslindmark.com/aut
 
 ## How it works
 
-The server is stateless: JSON responses only, with no sessions and no server-initiated stream (a GET with `Accept: text/event-stream` gets a 405, as the spec allows). It calls the `devrel-models` and `devrel-since` Workers through Cloudflare service bindings. It's one experiment in [Auto DevRel](https://ai.rhyslindmark.com/auto-devrel).
+The server is stateless: JSON responses only, with no sessions and no server-initiated stream (a GET with `Accept: text/event-stream` gets a 405, as the spec allows). It calls the `devrel-models` and `devrel-since` Workers through Cloudflare service bindings. It's one experiment in [DevRelBot](https://ai.rhyslindmark.com/devrel-bot) (formerly Auto DevRel).
 
 ```sh
 npm test        # node --test, no dependencies

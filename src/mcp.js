@@ -1,9 +1,9 @@
 // A stateless MCP server (Streamable HTTP transport, JSON responses only) for
-// the Auto DevRel tools. Pure request handling; the Worker supplies `env`
+// the DevRelBot tools. Pure request handling; the Worker supplies `env`
 // with MODELS and SINCE service bindings (or test doubles).
 
 export const URL_MCP = 'https://ai.rhyslindmark.com/auto-devrel/mcp';
-export const SERVER = { name: 'rhyslindmark-devrel', title: 'Auto DevRel tools for agents', version: '0.1.0' };
+export const SERVER = { name: 'rhyslindmark-devrel', title: 'DevRelBot tools for agents', version: '0.1.0' };
 const KNOWN_VERSIONS = ['2025-03-26', '2025-06-18', '2025-11-25'];
 const LATEST = '2025-11-25';
 
@@ -133,7 +133,7 @@ export async function handleMessage(msg, env) {
 
 export function indexMarkdown() {
 	return [
-		'# Auto DevRel MCP server',
+		'# DevRelBot MCP server',
 		'',
 		'Source: https://github.com/Rhys-Lindmark/devrel-mcp · Data: https://github.com/Rhys-Lindmark/devrel-mcp#data · Skills: https://github.com/devrelbot/skills',
 		'',
@@ -164,7 +164,7 @@ export function indexMarkdown() {
 		'',
 		'No MCP? The same data is plain markdown: https://ai.rhyslindmark.com/auto-devrel/models.md and https://ai.rhyslindmark.com/auto-devrel/since.md',
 		'',
-		'Source: https://github.com/Rhys-Lindmark/devrel-mcp. Part of Auto DevRel: https://ai.rhyslindmark.com/auto-devrel',
+		'Source: https://github.com/Rhys-Lindmark/devrel-mcp. Part of DevRelBot (formerly Auto DevRel): https://ai.rhyslindmark.com/devrel-bot',
 		'',
 	].join('\n');
 }
