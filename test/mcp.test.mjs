@@ -30,9 +30,9 @@ test('notifications get no reply; unknown methods get -32601', async () => {
 	assert.equal((await rpc('nope/nope')).error.code, -32601);
 });
 
-test('tools/list returns both read-only tools with schemas', async () => {
+test('tools/list returns the read-only tools with schemas', async () => {
 	const r = await rpc('tools/list');
-	assert.deepEqual(r.result.tools.map((t) => t.name), ['latest_models', 'package_changes_since']);
+	assert.deepEqual(r.result.tools.map((t) => t.name), ['latest_models', 'check_model_id', 'package_changes_since']);
 	for (const t of TOOLS) assert.equal(t.annotations.readOnlyHint, true);
 });
 
@@ -45,6 +45,13 @@ test('latest_models: no args returns the markdown page, filters return a table',
 	assert.ok(!t.includes('qwen/q') && !t.includes('anthropic/a'));
 	assert.deepEqual(filterModels(models, { lab: 'Anthropic' }).map((m) => m.id), ['anthropic/a']);
 	assert.deepEqual(filterModels(models, { released_within_days: 3 }, NOW_S * 1000).map((m) => m.id), ['deepseek/d']);
+});
+
+test('check_model_id passes the IDs to /models/check in one request', async () => {
+	const r = await rpc('tools/call', { name: 'check_model_id', arguments: { model_ids: ['openai/gpt-4o', 'claude-3-opus'] } });
+	assert.ok(!r.result.isError);
+	assert.ok(seen.includes('https://devrel-models/check/openai%2Fgpt-4o%2Cclaude-3-opus'));
+	assert.equal((await rpc('tools/call', { name: 'check_model_id', arguments: {} })).result.isError, true);
 });
 
 test('package_changes_since calls /since with Accept markdown and passes errors through', async () => {

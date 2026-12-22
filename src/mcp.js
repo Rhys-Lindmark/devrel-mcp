@@ -3,11 +3,11 @@
 // with MODELS and SINCE service bindings (or test doubles).
 
 export const URL_MCP = 'https://ai.rhyslindmark.com/auto-devrel/mcp';
-export const SERVER = { name: 'rhyslindmark-devrel', title: 'DevRelBot tools for agents', version: '0.1.0' };
+export const SERVER = { name: 'rhyslindmark-devrel', title: 'DevRelBot tools for agents', version: '0.2.0' };
 const KNOWN_VERSIONS = ['2025-03-26', '2025-06-18', '2025-11-25'];
 const LATEST = '2025-11-25';
 
-export const INSTRUCTIONS = 'Your training data is out of date. Call latest_models before choosing or writing an LLM model ID. Call package_changes_since before writing code against a library you last saw in training, with `from` set to your training cutoff.';
+export const INSTRUCTIONS = 'Your training data is out of date. Call latest_models before choosing or writing an LLM model ID. Call check_model_id when you see or remember a specific model ID and need to know whether it is out of date. Call package_changes_since before writing code against a library you last saw in training, with `from` set to your training cutoff.';
 
 export const TOOLS = [
 	{
@@ -24,6 +24,20 @@ export const TOOLS = [
 				open_weight: { type: 'boolean', description: 'Only open-weight models.' },
 				limit: { type: 'integer', minimum: 1, maximum: 100, description: 'Max rows (default 25).' },
 			},
+			additionalProperties: false,
+		},
+		annotations: { readOnlyHint: true, openWorldHint: true, idempotentHint: true },
+	},
+	{
+		name: 'check_model_id',
+		title: 'Is this model ID still current?',
+		description: "For one or more LLM model IDs you remember or found in code: whether each is still in OpenRouter's live list, whether it has an expiration date, and which newer models share its family name, with prices. Accepts any spelling (claude-3-5-sonnet-20241022, openai/gpt-4o, Bedrock and Vertex IDs). Matching is by name, not a statement from the lab.",
+		inputSchema: {
+			type: 'object',
+			properties: {
+				model_ids: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: 20, description: 'Model IDs to check, e.g. ["gpt-4o", "claude-3-5-sonnet-20241022"].' },
+			},
+			required: ['model_ids'],
 			additionalProperties: false,
 		},
 		annotations: { readOnlyHint: true, openWorldHint: true, idempotentHint: true },
@@ -87,6 +101,12 @@ async function callTool(name, args, env) {
 		const d = await res.json();
 		return text(modelsTable(filterModels(d.models || [], args), d.generated));
 	}
+	if (name === 'check_model_id') {
+		const ids = [].concat(args?.model_ids ?? []).map((s) => String(s).trim()).filter(Boolean);
+		if (!ids.length) return text('Give model_ids, e.g. ["gpt-4o"].', true);
+		const res = await env.MODELS.fetch(`https://devrel-models/check/${encodeURIComponent(ids.join(','))}`);
+		return text(await res.text(), !res.ok);
+	}
 	if (name === 'package_changes_since') {
 		const eco = args?.ecosystem;
 		const pkg = String(args?.package || '').trim();
@@ -137,7 +157,7 @@ export function indexMarkdown() {
 		'',
 		'Source: https://github.com/Rhys-Lindmark/devrel-mcp · Data: https://github.com/Rhys-Lindmark/devrel-mcp#data · Skills: https://github.com/devrelbot/skills',
 		'',
-		`A free, no-auth remote MCP server at ${URL_MCP} (Streamable HTTP). It gives coding agents two read-only tools for the gap between their training data and today:`,
+		`A free, no-auth remote MCP server at ${URL_MCP} (Streamable HTTP). It gives coding agents three read-only tools for the gap between their training data and today:`,
 		'',
 		...TOOLS.map((t) => `- **${t.name}**: ${t.description.split('. ')[0]}.`),
 		'',
